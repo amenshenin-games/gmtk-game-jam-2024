@@ -1,0 +1,175 @@
+[gd_scene load_steps=26 format=3 uid="uid://ptciblfilu7t"]
+
+[ext_resource type="Script" path="res://scripts/small_enemy_controller.gd" id="1_o54q2"]
+[ext_resource type="Texture2D" uid="uid://7b06wiuaxyv3" path="res://animations/enemys/Мелкий 1.png" id="2_gnosw"]
+[ext_resource type="Texture2D" uid="uid://dio6duaewg5jl" path="res://animations/enemys/Мелкий 3.png" id="3_kbx5w"]
+[ext_resource type="Texture2D" uid="uid://dltywsrb4q3kp" path="res://animations/enemys/Мелкий 2.png" id="4_uj1qx"]
+[ext_resource type="Texture2D" uid="uid://bstwcslmilh7d" path="res://animations/enemy_take_dmg/Мелкий 2.png" id="5_5ajlu"]
+[ext_resource type="Texture2D" uid="uid://dwhmh13fjgayv" path="res://animations/enemy_take_dmg/Мелкий 1.png" id="6_jugu3"]
+[ext_resource type="Texture2D" uid="uid://ynclh8p86rh8" path="res://animations/enemy_take_dmg/Мелкий 3.png" id="7_mv7un"]
+[ext_resource type="Texture2D" uid="uid://ch8rxul5webtt" path="res://animations/enemy_death/Мелкий минусуется 1.png" id="8_qyouo"]
+[ext_resource type="Texture2D" uid="uid://bmvqx3b0ouugt" path="res://animations/enemy_death/Мелкий минусуется 2.png" id="9_q8okl"]
+[ext_resource type="Texture2D" uid="uid://cndlhp6lwdgb2" path="res://animations/enemy_death/Мелкий минусуется 3.png" id="10_txcf8"]
+[ext_resource type="Texture2D" uid="uid://pto1xoskwuxo" path="res://animations/enemy_death/Мелкий минусуется 4.png" id="11_lgnjg"]
+[ext_resource type="Texture2D" uid="uid://bprq7wcgl8na4" path="res://animations/star/prozrach_1.png" id="12_o536o"]
+[ext_resource type="Texture2D" uid="uid://btmjaclw4mdrv" path="res://animations/star/prozrach_2.png" id="13_0ssj6"]
+[ext_resource type="Texture2D" uid="uid://bxf7pxvyenuwn" path="res://animations/star/prozrach_3.png" id="14_to2mc"]
+[ext_resource type="AudioStream" uid="uid://cwtn7eb6s3b4y" path="res://sounds/new/желтый мелкий сдох.mp3" id="15_yqqh3"]
+
+[sub_resource type="Animation" id="Animation_hu7r6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_o536o")]
+}
+
+[sub_resource type="Animation" id="Animation_ft1gj"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_o536o"), ExtResource("13_0ssj6"), ExtResource("14_to2mc")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8spps"]
+_data = {
+"RESET": SubResource("Animation_hu7r6"),
+"idle": SubResource("Animation_ft1gj")
+}
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7fds0"]
+points = PackedVector2Array(-3.025, -5.73, 1.87, 9.88, 57.255, 9.365, 60.91, -3.75, 30.15, -52.945)
+
+[sub_resource type="Animation" id="Animation_g3dwk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gnosw")]
+}
+
+[sub_resource type="Animation" id="Animation_nsit3"]
+resource_name = "die"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_qyouo"), ExtResource("9_q8okl"), ExtResource("10_txcf8"), ExtResource("11_lgnjg")]
+}
+
+[sub_resource type="Animation" id="Animation_7x1kt"]
+resource_name = "idle"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_gnosw"), ExtResource("3_kbx5w"), ExtResource("4_uj1qx")]
+}
+
+[sub_resource type="Animation" id="Animation_u0kaj"]
+resource_name = "take_dmg"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_5ajlu"), ExtResource("6_jugu3"), ExtResource("7_mv7un")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kakk8"]
+_data = {
+"RESET": SubResource("Animation_g3dwk"),
+"die": SubResource("Animation_nsit3"),
+"idle": SubResource("Animation_7x1kt"),
+"take_dmg": SubResource("Animation_u0kaj")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oyu0a"]
+
+[node name="SmallEnemy" type="CharacterBody2D"]
+scale = Vector2(0.3, 0.3)
+motion_mode = 1
+script = ExtResource("1_o54q2")
+
+[node name="shine" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="shine"]
+position = Vector2(2.38419e-07, 6.66667)
+scale = Vector2(0.160761, 0.149813)
+texture = ExtResource("12_o536o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="shine"]
+libraries = {
+"": SubResource("AnimationLibrary_8spps")
+}
+autoplay = "idle"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_gnosw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-29, 20)
+shape = SubResource("ConvexPolygonShape2D_7fds0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_kakk8")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_oyu0a")
+
+[node name="sound_die" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_yqqh3")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

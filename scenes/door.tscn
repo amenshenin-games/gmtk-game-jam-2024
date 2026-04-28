@@ -1,0 +1,200 @@
+[gd_scene load_steps=16 format=3 uid="uid://oelnaimsyaft"]
+
+[ext_resource type="Script" path="res://scripts/door_controller.gd" id="1_4ucdq"]
+[ext_resource type="Texture2D" uid="uid://c056hsccw3lt2" path="res://animations/door/Dver_2.png" id="1_hu7y4"]
+[ext_resource type="Texture2D" uid="uid://os0jtawkqg6b" path="res://animations/door/Dver_1.png" id="1_s40o6"]
+[ext_resource type="Texture2D" uid="uid://dhm8514cm7s0e" path="res://animations/door/Dver_3.png" id="2_lw5hi"]
+[ext_resource type="Texture2D" uid="uid://cd1b4q75hv1ok" path="res://animations/door/Dver_4.png" id="3_56r88"]
+[ext_resource type="Texture2D" uid="uid://r2jfo1da0hrl" path="res://animations/door/Dver_5.png" id="4_c1qkk"]
+[ext_resource type="Texture2D" uid="uid://cobpgkr3mipxm" path="res://animations/door/Dver_6.png" id="5_kdemi"]
+[ext_resource type="Texture2D" uid="uid://dwf3pfpfldy2y" path="res://animations/door/Dver_7.png" id="6_44404"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlscm"]
+size = Vector2(123.25, 442)
+
+[sub_resource type="Animation" id="Animation_1v50j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_hu7y4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-189, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_aq8c6"]
+resource_name = "destroy"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_56r88"), ExtResource("4_c1qkk"), ExtResource("5_kdemi"), ExtResource("6_44404"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_x1wnc"]
+resource_name = "full"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_s40o6")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-212.625, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hq0tl"]
+resource_name = "hit_1"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_hu7y4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-182, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4q3bw"]
+resource_name = "hit_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_lw5hi")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-135, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ykr04"]
+_data = {
+"RESET": SubResource("Animation_1v50j"),
+"destroy": SubResource("Animation_aq8c6"),
+"full": SubResource("Animation_x1wnc"),
+"hit_1": SubResource("Animation_hq0tl"),
+"hit_2": SubResource("Animation_4q3bw")
+}
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_4ucdq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_hu7y4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-189, 0)
+shape = SubResource("RectangleShape2D_jlscm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ykr04")
+}

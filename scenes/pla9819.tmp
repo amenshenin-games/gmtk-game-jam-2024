@@ -1,0 +1,535 @@
+[gd_scene load_steps=77 format=3 uid="uid://cojcsj3xl7p64"]
+
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_vfvjg"]
+[ext_resource type="Texture2D" uid="uid://nm4rv4qifqgd" path="res://sprites/Puff.png" id="2_p8b1u"]
+[ext_resource type="Texture2D" uid="uid://bfpvfpk8uinle" path="res://animations/idle/Большой 1.png" id="3_xdo4s"]
+[ext_resource type="Texture2D" uid="uid://cnqeacj157hrq" path="res://animations/attack/A200-1.png" id="3_xsxab"]
+[ext_resource type="Texture2D" uid="uid://bl8xfjp0e1it8" path="res://animations/idle/Большой 2.png" id="4_0x1br"]
+[ext_resource type="Texture2D" uid="uid://b0n7577qj3vm4" path="res://animations/attack/A200-2.png" id="4_43rc6"]
+[ext_resource type="Texture2D" uid="uid://ctp0imy0lektf" path="res://animations/idle/Большой 3.png" id="5_23mjp"]
+[ext_resource type="Texture2D" uid="uid://byslqjwot7ghv" path="res://animations/attack/A200-3.png" id="5_oifnd"]
+[ext_resource type="Texture2D" uid="uid://cwl8nx232r5pq" path="res://animations/idle/Мелкий 1.png" id="6_a5sfm"]
+[ext_resource type="Texture2D" uid="uid://d4bjskm56a68e" path="res://animations/idle/Мелкий 2.png" id="7_tw0rm"]
+[ext_resource type="Texture2D" uid="uid://cf2u0hjcejskj" path="res://animations/idle/Мелкий 3.png" id="8_ln8he"]
+[ext_resource type="Texture2D" uid="uid://db8ankx1yf8et" path="res://animations/idle/Средний 1.png" id="9_qif4a"]
+[ext_resource type="Texture2D" uid="uid://dds0alyvoj060" path="res://animations/idle/Средний 2.png" id="10_pmeos"]
+[ext_resource type="Texture2D" uid="uid://dkkh8055jiotl" path="res://animations/idle/Средний 3.png" id="11_70isx"]
+[ext_resource type="Texture2D" uid="uid://cymk1yty0sejt" path="res://animations/take_damage/Мелкий 1.png" id="12_2gfc4"]
+[ext_resource type="Texture2D" uid="uid://ckf2gyd3ymgbv" path="res://animations/size_change/Не довольный/из б в ср 1.png" id="12_4hrvu"]
+[ext_resource type="Texture2D" uid="uid://dql60rtqexogc" path="res://animations/size_change/Не довольный/из б в ср 2.png" id="13_4av31"]
+[ext_resource type="Texture2D" uid="uid://bb0thj3j31qa8" path="res://animations/take_damage/Мелкий 2.png" id="13_qx0b1"]
+[ext_resource type="Texture2D" uid="uid://cu6gn0s7q76bn" path="res://animations/size_change/Не довольный/из б в ср 3.png" id="14_recn8"]
+[ext_resource type="Texture2D" uid="uid://bwlohbqk22oi3" path="res://animations/take_damage/Мелкий 3.png" id="14_y8c01"]
+[ext_resource type="Texture2D" uid="uid://b0cf25sru5jh4" path="res://animations/take_damage/Средний 1.png" id="15_2vq4s"]
+[ext_resource type="Texture2D" uid="uid://ckbr4r51vk06t" path="res://animations/take_damage/Средний 2.png" id="16_ic7mb"]
+[ext_resource type="Texture2D" uid="uid://cyywoyfw1ryvd" path="res://animations/take_damage/Средний 3.png" id="17_v6doc"]
+[ext_resource type="Texture2D" uid="uid://b3w6jq30rf86s" path="res://animations/take_damage/Большой 1.png" id="18_g76ns"]
+[ext_resource type="Texture2D" uid="uid://6gd8ach7ek1f" path="res://animations/take_damage/Большой 2.png" id="19_dteje"]
+[ext_resource type="Texture2D" uid="uid://dfawpgmob4l0d" path="res://animations/take_damage/Большой 3.png" id="20_pampq"]
+[ext_resource type="Texture2D" uid="uid://fv7ywcruqyq4" path="res://animations/atack_player/Большой 1.png" id="21_bem53"]
+[ext_resource type="Texture2D" uid="uid://sr5cj2uqoh3u" path="res://animations/atack_player/Большой 2.png" id="22_34ede"]
+[ext_resource type="Texture2D" uid="uid://tii6crjvnglw" path="res://animations/atack_player/Большой 3.png" id="23_0iamf"]
+[ext_resource type="Texture2D" uid="uid://dv2mcjfkxm25m" path="res://animations/atack_player/Средний 1.png" id="24_oocih"]
+[ext_resource type="Texture2D" uid="uid://gs0gt3hdqr8j" path="res://animations/atack_player/Средний 2.png" id="25_kmuan"]
+[ext_resource type="Texture2D" uid="uid://diuao684m0qck" path="res://animations/atack_player/Средний 3.png" id="26_pxu8t"]
+[ext_resource type="Texture2D" uid="uid://bwod4oiao44e4" path="res://animations/atack_player/Мелкий 1.png" id="27_oimfg"]
+[ext_resource type="Texture2D" uid="uid://ddsmnmn71a2q" path="res://animations/atack_player/Мелкий 2.png" id="28_strbg"]
+[ext_resource type="Texture2D" uid="uid://ku7ktlol7tvn" path="res://animations/atack_player/Мелкий 3.png" id="29_bal21"]
+[ext_resource type="Texture2D" uid="uid://gsq4xjwu8rys" path="res://animations/punch/1.png" id="30_2rtua"]
+[ext_resource type="Texture2D" uid="uid://cbs5o1ga7qn4m" path="res://animations/punch/2.png" id="31_c4fvq"]
+[ext_resource type="Texture2D" uid="uid://cpcp4p8yr4bpf" path="res://animations/punch/3.png" id="32_t0d5r"]
+[ext_resource type="Texture2D" uid="uid://dcdusymf2dlak" path="res://animations/size_change/Не довольный/из ср в м 1.png" id="33_4bevx"]
+[ext_resource type="Texture2D" uid="uid://kolo3fxtoejg" path="res://animations/punch/4.png" id="33_ev8fa"]
+[ext_resource type="Texture2D" uid="uid://bhfo7syt2xho" path="res://animations/punch/5.png" id="34_kx18n"]
+[ext_resource type="Texture2D" uid="uid://b7o55x40xrpk6" path="res://animations/size_change/Не довольный/из ср в м 2.png" id="34_tmus0"]
+[ext_resource type="Texture2D" uid="uid://bv4emyh2ynpnl" path="res://animations/punch/6.png" id="35_i2j0h"]
+[ext_resource type="Texture2D" uid="uid://cnc137f0d5wcx" path="res://animations/size_change/Не довольный/из ср в м 3.png" id="35_keu8v"]
+[ext_resource type="Texture2D" uid="uid://c3xyv4kmsw4bh" path="res://animations/size_change/Довольный/Из мелк в ср 1.png" id="36_p8hd4"]
+[ext_resource type="Texture2D" uid="uid://bw4v3pajfk0b5" path="res://animations/punch/7.png" id="36_wapli"]
+[ext_resource type="Texture2D" uid="uid://fhy68yth6bhq" path="res://animations/size_change/Довольный/Из мелк в ср 2.png" id="37_71l80"]
+[ext_resource type="Texture2D" uid="uid://dtmmx3nci1kwh" path="res://animations/punch/8.png" id="37_fel0t"]
+[ext_resource type="Texture2D" uid="uid://c8454cemo04bd" path="res://animations/size_change/Довольный/Из мелк в ср 3.png" id="38_1axnp"]
+[ext_resource type="Texture2D" uid="uid://cvsh3w1joroc4" path="res://animations/size_change/Довольный/Из ср в б 1.png" id="39_38fk6"]
+[ext_resource type="Texture2D" uid="uid://dw806qewunrq1" path="res://animations/size_change/Довольный/Из ср в б 2.png" id="40_23t85"]
+[ext_resource type="Texture2D" uid="uid://c0nsjf2d5xtt8" path="res://animations/size_change/Довольный/Из ср в б 3.png" id="41_ynr13"]
+[ext_resource type="Texture2D" uid="uid://16gj3488js23" path="res://sprites/strelochka.png" id="53_a3j86"]
+
+[sub_resource type="Animation" id="Animation_strq7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_p8b1u")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vlkow"]
+resource_name = "attack_big"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3, 0.466667, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("21_bem53"), ExtResource("22_34ede"), ExtResource("23_0iamf"), ExtResource("22_34ede"), ExtResource("21_bem53")]
+}
+
+[sub_resource type="Animation" id="Animation_eqbie"]
+resource_name = "attack_mid"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3, 0.466667, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("24_oocih"), ExtResource("25_kmuan"), ExtResource("26_pxu8t"), ExtResource("25_kmuan"), ExtResource("24_oocih")]
+}
+
+[sub_resource type="Animation" id="Animation_71f7d"]
+resource_name = "attack_small"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3, 0.466667, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("27_oimfg"), ExtResource("28_strbg"), ExtResource("29_bal21"), ExtResource("28_strbg"), ExtResource("27_oimfg")]
+}
+
+[sub_resource type="Animation" id="Animation_0opcu"]
+resource_name = "from_big_to_mid"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_4hrvu"), ExtResource("13_4av31"), ExtResource("14_recn8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, 8), Vector2(1.8, 1.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ckosg"]
+resource_name = "idle_big"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_xdo4s"), ExtResource("4_0x1br"), ExtResource("5_23mjp")]
+}
+
+[sub_resource type="Animation" id="Animation_6wm4c"]
+resource_name = "idle_mid"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_qif4a"), ExtResource("10_pmeos"), ExtResource("11_70isx")]
+}
+
+[sub_resource type="Animation" id="Animation_i0o4l"]
+resource_name = "idle_small"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_a5sfm"), ExtResource("7_tw0rm"), ExtResource("8_ln8he")]
+}
+
+[sub_resource type="Animation" id="Animation_tnxju"]
+resource_name = "take_dmg_big"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("18_g76ns"), ExtResource("19_dteje"), ExtResource("20_pampq")]
+}
+
+[sub_resource type="Animation" id="Animation_spqhb"]
+resource_name = "take_dmg_mid"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("15_2vq4s"), ExtResource("16_ic7mb"), ExtResource("17_v6doc")]
+}
+
+[sub_resource type="Animation" id="Animation_o8pd3"]
+resource_name = "take_dmg_small"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_2gfc4"), ExtResource("13_qx0b1"), ExtResource("14_y8c01")]
+}
+
+[sub_resource type="Animation" id="Animation_1m1k6"]
+resource_name = "from_mid_to_small"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("33_4bevx"), ExtResource("34_tmus0"), ExtResource("35_keu8v")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.8, 1.8), Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_omnib"]
+resource_name = "from_small_to_mid"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("36_p8hd4"), ExtResource("37_71l80"), ExtResource("38_1axnp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.566667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.8, 1.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3, 3), Vector2(1.5, 1.5)]
+}
+
+[sub_resource type="Animation" id="Animation_w1agf"]
+resource_name = "from_mid_to_big"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("39_38fk6"), ExtResource("40_23t85"), ExtResource("41_ynr13")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.8, 1.8), Vector2(8, 8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackArea2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fij3h"]
+_data = {
+"RESET": SubResource("Animation_strq7"),
+"attack_big": SubResource("Animation_vlkow"),
+"attack_mid": SubResource("Animation_eqbie"),
+"attack_small": SubResource("Animation_71f7d"),
+"from_big_to_mid": SubResource("Animation_0opcu"),
+"from_mid_to_big": SubResource("Animation_w1agf"),
+"from_mid_to_small": SubResource("Animation_1m1k6"),
+"from_small_to_mid": SubResource("Animation_omnib"),
+"idle_big": SubResource("Animation_ckosg"),
+"idle_mid": SubResource("Animation_6wm4c"),
+"idle_small": SubResource("Animation_i0o4l"),
+"take_dmg_big": SubResource("Animation_tnxju"),
+"take_dmg_mid": SubResource("Animation_spqhb"),
+"take_dmg_small": SubResource("Animation_o8pd3")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7voub"]
+radius = 19.0
+
+[sub_resource type="Animation" id="Animation_l2ovl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_j4d41"]
+resource_name = "attack"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.1, 0.166667, 0.233333, 0.333333, 0.433333, 0.533333, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("30_2rtua"), ExtResource("31_c4fvq"), ExtResource("32_t0d5r"), ExtResource("33_ev8fa"), ExtResource("34_kx18n"), ExtResource("35_i2j0h"), ExtResource("36_wapli"), ExtResource("37_fel0t"), null]
+}
+
+[sub_resource type="Animation" id="Animation_hb24r"]
+resource_name = "default"
+
+[sub_resource type="Animation" id="Animation_abqxw"]
+resource_name = "old attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [null, ExtResource("3_xsxab"), ExtResource("4_43rc6"), ExtResource("5_oifnd"), null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fo147"]
+_data = {
+"RESET": SubResource("Animation_l2ovl"),
+"attack": SubResource("Animation_j4d41"),
+"default": SubResource("Animation_hb24r"),
+"old attack": SubResource("Animation_abqxw")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mubfy"]
+size = Vector2(16, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0srni"]
+radius = 647.563
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_vfvjg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_fij3h")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.8147e-06, 0)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_p8b1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7voub")
+
+[node name="AttackArea2D" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="AttackArea2D"]
+position = Vector2(0, -1.19209e-07)
+scale = Vector2(0.075, 0.05)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AttackArea2D"]
+root_node = NodePath("../Collider2D")
+libraries = {
+"": SubResource("AnimationLibrary_fo147")
+}
+
+[node name="Collider2D" type="CollisionShape2D" parent="AttackArea2D"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_mubfy")
+
+[node name="Arrow" type="Sprite2D" parent="AttackArea2D"]
+position = Vector2(6.745, 0)
+rotation = 1.5708
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("53_a3j86")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_0srni")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="AttackArea2D" to="." method="_on_attack_area_2d_area_entered"]

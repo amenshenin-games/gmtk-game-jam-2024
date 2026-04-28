@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnwnvilq12cr3"
+path="res://.godot/imported/получил урон 1.mp3-55873e0899ffd4355ceb0d6bd5c6e86e.mp3str"
+
+[deps]
+
+source_file="res://sounds/new/получил урон 1.mp3"
+dest_files=["res://.godot/imported/получил урон 1.mp3-55873e0899ffd4355ceb0d6bd5c6e86e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

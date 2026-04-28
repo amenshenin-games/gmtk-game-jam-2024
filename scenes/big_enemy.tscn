@@ -1,0 +1,181 @@
+[gd_scene load_steps=17 format=3 uid="uid://d2le7dtowxvnx"]
+
+[ext_resource type="Script" path="res://scripts/big_enemy_controller.gd" id="1_nvxi2"]
+[ext_resource type="Texture2D" uid="uid://kw6i54qy6ti7" path="res://animations/enemys/Большой 7.png" id="2_5h4fe"]
+[ext_resource type="Texture2D" uid="uid://m0rg2nx1vjca" path="res://animations/enemys/Bolshoy_8.png" id="3_any6w"]
+[ext_resource type="Texture2D" uid="uid://5lv5834kj8ij" path="res://animations/enemys/Bolshoy_tuzhitsya_2png.png" id="3_fkx1g"]
+[ext_resource type="Texture2D" uid="uid://chp8xlxnu0gn0" path="res://animations/enemys/Большой 3.png" id="4_63qf8"]
+[ext_resource type="Texture2D" uid="uid://de03wnk1qne8n" path="res://animations/enemys/Bolshoy_tuzhitsya_1.png" id="4_l0iri"]
+[ext_resource type="Texture2D" uid="uid://dj50o2n8wengf" path="res://animations/enemys/Большой 2.png" id="5_26ci2"]
+[ext_resource type="Texture2D" uid="uid://cycaf37annxp0" path="res://animations/enemys/Большой 1.png" id="6_hcoo7"]
+[ext_resource type="Texture2D" uid="uid://dxgrqcbnm1bui" path="res://animations/enemys/Большой спит 2.png" id="7_owfgb"]
+[ext_resource type="Texture2D" uid="uid://dwl80g6i5jxe1" path="res://animations/enemys/Большой спит 1.png" id="8_8fmtc"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7qet5"]
+points = PackedVector2Array(-62.12, -57.46, 59.495, -59.96, 59.72, 57.415, -59.02, 59.655)
+
+[sub_resource type="Animation" id="Animation_tc51j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_5h4fe")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:shape:points")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array(-62.12, -57.46, 59.495, -59.96, 59.72, 57.415, -59.02, 59.655)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:speed")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [100.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:camera_shake")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_3cquw"]
+resource_name = "jump"
+length = 0.8
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1e-05, 1e-05, 1e-05, 1e-05, 0.000850147),
+"update": 1,
+"values": [ExtResource("3_fkx1g"), ExtResource("4_l0iri"), ExtResource("3_fkx1g"), ExtResource("4_l0iri"), ExtResource("3_any6w"), ExtResource("2_5h4fe"), ExtResource("4_63qf8"), ExtResource("5_26ci2"), ExtResource("6_hcoo7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:shape:points")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1e-05, 1e-05, 1e-05, 1e-05, 1e-05),
+"update": 1,
+"values": [PackedVector2Array(-60.985, -24.195, 50.48, -10.245, 61.825, 60.22, -58.015, 59.995), PackedVector2Array(-49.36, -11.5, 62.37, -24.855, 57.515, 60.22, -62.895, 59.995), PackedVector2Array(-60.985, -24.195, 50.48, -10.245, 61.825, 60.22, -58.015, 59.995), PackedVector2Array(-49.36, -11.5, 62.37, -24.855, 57.515, 60.22, -62.895, 59.995), PackedVector2Array(-65.065, -12.275, 69.295, -14.91, 70.445, 61.07, -66.965, 59.995), PackedVector2Array(-61.7035, -59.9781, 59.9058, -63.2318, 59.5436, 57.0293, -58.7888, 59.0124), PackedVector2Array(-55.18, -97.805, 51.735, -104.405, 51.11, 51.13, -56.4, 49.795), PackedVector2Array(-56.94, -113.505, 58.71, -116.995, 59.24, 28.545, -55.625, 30.16), PackedVector2Array(-60.635, -117.595, 63.745, -122.265, 64.835, -6.095, -61.3, -6.64)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:speed")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.433333, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.0, 0.0, 300.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:camera_shake")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.366667, 0.4, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 0.0, 0.2, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2lgbh"]
+resource_name = "sleep"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("7_owfgb"), ExtResource("8_8fmtc")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:shape:points")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [PackedVector2Array(68.565, -39.13, 69.715, 60.225, -57.645, 60.015, -60.545, -35.145), PackedVector2Array(68.565, -57.215, 69.715, 60.33, -57.645, 60.175, -60.545, -55.165)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sowix"]
+_data = {
+"RESET": SubResource("Animation_tc51j"),
+"jump": SubResource("Animation_3cquw"),
+"sleep": SubResource("Animation_2lgbh")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cp55f"]
+
+[node name="BigEnemy" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+motion_mode = 1
+script = ExtResource("1_nvxi2")
+damage = 40
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5, -34.5)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_5h4fe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.25, -4.25)
+shape = SubResource("ConvexPolygonShape2D_7qet5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_sowix")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_cp55f")

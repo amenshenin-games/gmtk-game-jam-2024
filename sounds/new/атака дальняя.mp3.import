@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1gk0p6if0t8q"
+path="res://.godot/imported/атака дальняя.mp3-275b573919dd955fe7d1034240d05f5a.mp3str"
+
+[deps]
+
+source_file="res://sounds/new/атака дальняя.mp3"
+dest_files=["res://.godot/imported/атака дальняя.mp3-275b573919dd955fe7d1034240d05f5a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
